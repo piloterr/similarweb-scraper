@@ -8,15 +8,15 @@
 
 The **Piloterr Similarweb Scraper API** lets you extract public data from Similarweb as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **SimilarWeb Domain API** — Retrieve website traffic and engagement metrics for any domain from SimilarWeb, including visits, bounce rate, top keywords, and traffic sources.
-- **Similarweb Search API** — Search the Similarweb database to retrieve websites, companies, mobile apps, search keywords, and technologies associated with a given domain or keyword.
+- **SimilarWeb Domain API** — Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources.
+- **Similarweb Search API** — Search the public Similarweb page for websites, companies, and mobile apps related to a keyword.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SimilarWeb Domain API](#similarweb-domain-api) | `/v2/similarweb/domain` | 1 | Retrieve website traffic and engagement metrics for any domain from SimilarWeb, including visits, bounce rate, top keywords, and traffic sources. |
-| [Similarweb Search API](#similarweb-search-api) | `/v2/similarweb/search` | 1 | Search the Similarweb database to retrieve websites, companies, mobile apps, search keywords, and technologies associated with a given domain or keyword. |
+| [SimilarWeb Domain API](#similarweb-domain-api) | `/v2/similarweb/domain` | 2 | Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources. |
+| [Similarweb Search API](#similarweb-search-api) | `/v2/similarweb/search` | 2 | Search the public Similarweb page for websites, companies, and mobile apps related to a keyword. |
 
 ## Table of contents
 
@@ -47,9 +47,9 @@ pip install requests        # Python
 
 ## SimilarWeb Domain API
 
-Retrieve website traffic and engagement metrics for any domain from SimilarWeb, including visits, bounce rate, top keywords, and traffic sources.
+Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources.
 
-`GET | POST https://api.piloterr.com/v2/similarweb/domain` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/similarweb/domain` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -98,14 +98,11 @@ type SimilarwebDomain = {
   };
   country_rank?: {
     rank?: number;
-    country?: number;
     country_code?: string;
   };
   top_keywords?: {
     cpc?: number;
     name?: string;
-    volume?: number;
-    estimated_value?: number;
   }[];
   category_rank?: {
     rank?: string;
@@ -113,17 +110,10 @@ type SimilarwebDomain = {
   };
   snapshot_date?: string;
   traffic_sources?: {
-    mail?: number;
     direct?: number;
-    search?: number;
-    social?: number;
-    referrals?: number;
-    paid_referrals?: number;
   };
-  large_screenshot?: string;
   top_country_shares?: {
     value?: number;
-    country?: number;
     country_code?: string;
   }[];
 };
@@ -160,63 +150,42 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "title": "",
+  "title": "Google",
   "category": "computers_electronics_and_technology/search_engines",
   "site_name": "google.com",
   "engagments": {
-    "year": "2024",
-    "month": "5",
-    "visits": "86249524745",
-    "bounce_rate": "0.28024037791407225",
-    "time_on_site": "641.4282025756406",
-    "page_per_visit": "8.752416969603086"
+    "year": "2026",
+    "month": "9",
+    "visits": "85153236883",
+    "bounce_rate": "0.2840071143603895",
+    "time_on_site": "600",
+    "page_per_visit": "8.684794686656113"
   },
   "global_rank": {
     "rank": 1
   },
   "country_rank": {
     "rank": 1,
-    "country": 840,
     "country_code": "US"
   },
   "top_keywords": [
     {
-      "cpc": 1.08870175,
-      "name": "gmail",
-      "volume": 107944750,
-      "estimated_value": 16490414
-    },
-    {
-      "cpc": 0.7102735625,
-      "name": "google",
-      "volume": 69586760,
-      "estimated_value": 6776722
+      "cpc": 0.28,
+      "name": "gemini"
     }
   ],
   "category_rank": {
     "rank": "1",
-    "category": "Computers_Electronics_and_Technology/Search_Engines"
+    "category": "computers_electronics_and_technology/search_engines"
   },
-  "snapshot_date": "2024-05-01T00:00:00+00:00",
+  "snapshot_date": "2026-09-01T00:00:00+00:00",
   "traffic_sources": {
-    "mail": 0.0017641,
-    "direct": 0.9503452,
-    "search": 0.00488378,
-    "social": 0.0209163,
-    "referrals": 0.0214876,
-    "paid_referrals": 0.000602931
+    "direct": 0.9231211209777419
   },
-  "large_screenshot": "https://site-images.similarcdn.com/image?url=google.com&t=1&s=1&h=eb35e0fbafa3eb290132ffdfe47187d950d68daaa659ec1bd4b4e834b8f16461",
   "top_country_shares": [
     {
-      "value": 0.2648986,
-      "country": 840,
+      "value": 0.2439229615698427,
       "country_code": "US"
-    },
-    {
-      "value": 0.045608,
-      "country": 356,
-      "country_code": "IN"
     }
   ]
 }
@@ -240,23 +209,23 @@ Example response from the API reference, abridged — real values depend on the 
 | `global_rank.rank` | integer |  |
 | `country_rank` | object |  |
 | `country_rank.rank` | integer |  |
-| `country_rank.country` | integer |  |
 | `country_rank.country_code` | string |  |
 | `top_keywords[]` | object[] |  |
 | `top_keywords[].cpc` | number |  |
 | `top_keywords[].name` | string |  |
-| `top_keywords[].volume` | integer |  |
-| `top_keywords[].estimated_value` | integer |  |
 | `category_rank` | object |  |
 | `category_rank.rank` | string |  |
 | `category_rank.category` | string |  |
 | `snapshot_date` | string |  |
+| `traffic_sources` | object |  |
+| `traffic_sources.direct` | number |  |
+| `top_country_shares[]` | object[] |  |
 
 ## Similarweb Search API
 
-Search the Similarweb database to retrieve websites, companies, mobile apps, search keywords, and technologies associated with a given domain or keyword.
+Search the public Similarweb page for websites, companies, and mobile apps related to a keyword.
 
-`GET | POST https://api.piloterr.com/v2/similarweb/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/similarweb/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -290,16 +259,28 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 ```typescript
 type SimilarwebSearch = {
   apps?: {
-    appStore?: unknown[];
-    googlePlay?: unknown[];
+    appStore?: {
+      name?: string;
+      author?: string;
+      category?: string;
+    }[];
+    googlePlay?: {
+      name?: string;
+      author?: string;
+      category?: string;
+    }[];
   };
-  keywords?: string[];
+  keywords?: unknown[];
   websites?: {
     name?: string;
     image?: string;
     isVirtual?: boolean;
   }[];
-  companies?: unknown[];
+  companies?: {
+    name?: string;
+    domain?: string;
+    category?: string;
+  }[];
   technologies?: unknown[];
 };
 
@@ -336,26 +317,36 @@ Example response from the API reference, abridged — real values depend on the 
 ```json
 {
   "apps": {
-    "appStore": [],
-    "googlePlay": []
+    "appStore": [
+      {
+        "name": "Google Drive",
+        "author": "example",
+        "category": "productivity"
+      }
+    ],
+    "googlePlay": [
+      {
+        "name": "Google Photos",
+        "author": "example",
+        "category": "photography"
+      }
+    ]
   },
-  "keywords": [
-    "google",
-    "google translate"
-  ],
+  "keywords": [],
   "websites": [
     {
       "name": "google.com",
       "image": "https://site-images.similarcdn.com/image?url=google.com&t=2&s=1&h=eb35e0fbafa3eb290132ffdfe47187d950d68daaa659ec1bd4b4e834b8f16461",
       "isVirtual": false
-    },
-    {
-      "name": "google.com.br",
-      "image": "https://site-images.similarcdn.com/image?url=google.com.br&t=2&s=1&h=f504c8926f9f375805be71b441f7e0075edd929c948130d744438f373adaf17c",
-      "isVirtual": false
     }
   ],
-  "companies": [],
+  "companies": [
+    {
+      "name": "Google",
+      "domain": "google.com",
+      "category": "computers_electronics_and_technology/search_engines"
+    }
+  ],
   "technologies": []
 }
 ```
@@ -365,14 +356,17 @@ Example response from the API reference, abridged — real values depend on the 
 | Field | Type | Description |
 |---|---|---|
 | `apps` | object |  |
-| `apps.appStore` | any[] |  |
-| `apps.googlePlay` | any[] |  |
-| `keywords` | string[] |  |
+| `apps.appStore[]` | object[] |  |
+| `apps.googlePlay[]` | object[] |  |
+| `keywords` | any[] |  |
 | `websites[]` | object[] |  |
 | `websites[].name` | string |  |
 | `websites[].image` | string |  |
 | `websites[].isVirtual` | boolean |  |
-| `companies` | any[] |  |
+| `companies[]` | object[] |  |
+| `companies[].name` | string |  |
+| `companies[].domain` | string |  |
+| `companies[].category` | string |  |
 | `technologies` | any[] |  |
 
 ## Code examples in other languages
@@ -417,11 +411,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/similarweb/domain` **1**, `/v2/similarweb/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/similarweb/domain` **2**, `/v2/similarweb/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Similarweb API return?
 
-Each endpoint returns structured JSON: **SimilarWeb Domain** — `title`, `category`, `site_name`, `engagments`, `engagments.year`, `engagments.month`; **Similarweb Search** — `apps`, `apps.appStore`, `apps.googlePlay`, `keywords`, `websites[]`, `websites[].name`.
+Each endpoint returns structured JSON: **SimilarWeb Domain** — `title`, `category`, `site_name`, `engagments`, `engagments.year`, `engagments.month`; **Similarweb Search** — `apps`, `apps.appStore[]`, `apps.googlePlay[]`, `keywords`, `websites[]`, `websites[].name`.
 
 ### Which languages are supported?
 
