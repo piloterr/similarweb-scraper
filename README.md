@@ -15,8 +15,8 @@ Use it for technology watch, research monitoring, competitive analysis or feedin
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SimilarWeb Domain API](#similarweb-domain-api) | `/v2/similarweb/domain` | 2 | Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources. |
-| [Similarweb Search API](#similarweb-search-api) | `/v2/similarweb/search` | 2 | Search the public Similarweb page for websites, companies, and mobile apps related to a keyword. |
+| [SimilarWeb Domain API](#similarweb-domain-api) | `/v2/similarweb/domain` | 200 | Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources. |
+| [Similarweb Search API](#similarweb-search-api) | `/v2/similarweb/search` | 200 | Search the public Similarweb page for websites, companies, and mobile apps related to a keyword. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources.
 
-`GET | POST https://api.piloterr.com/v2/similarweb/domain` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/similarweb/domain` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -225,7 +225,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search the public Similarweb page for websites, companies, and mobile apps related to a keyword.
 
-`GET | POST https://api.piloterr.com/v2/similarweb/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/similarweb/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -411,7 +411,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/similarweb/domain` **2**, `/v2/similarweb/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/similarweb/domain` **200**, `/v2/similarweb/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Similarweb API return?
 
