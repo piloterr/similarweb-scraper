@@ -8,15 +8,15 @@
 
 The **Piloterr Similarweb Scraper API** lets you extract public data from Similarweb as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **SimilarWeb Domain API** — Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources.
-- **Similarweb Search API** — Search the public Similarweb page for websites, companies, and mobile apps related to a keyword.
+- **SimilarWeb Domain API** — Similarweb domain API: get traffic and engagement metrics for a website, with visits, bounce rate, rank, keywords and traffic sources.
+- **Similarweb Search API** — Similarweb search API: search Similarweb by keyword to find related websites, companies and mobile apps.
 
 Use it for technology watch, research monitoring, competitive analysis or feeding AI and analytics pipelines.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SimilarWeb Domain API](#similarweb-domain-api) | `/v2/similarweb/domain` | 200 | Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources. |
-| [Similarweb Search API](#similarweb-search-api) | `/v2/similarweb/search` | 200 | Search the public Similarweb page for websites, companies, and mobile apps related to a keyword. |
+| [SimilarWeb Domain API](#similarweb-domain-api) | `/v2/similarweb/domain` | 200 | Similarweb domain API |
+| [Similarweb Search API](#similarweb-search-api) | `/v2/similarweb/search` | 200 | Similarweb search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## SimilarWeb Domain API
 
-Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources.
+Similarweb domain API: get traffic and engagement metrics for a website, with visits, bounce rate, rank, keywords and traffic sources.
 
 `GET | POST https://api.piloterr.com/v2/similarweb/domain` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -223,7 +223,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Similarweb Search API
 
-Search the public Similarweb page for websites, companies, and mobile apps related to a keyword.
+Similarweb search API: search Similarweb by keyword to find related websites, companies and mobile apps.
 
 `GET | POST https://api.piloterr.com/v2/similarweb/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
